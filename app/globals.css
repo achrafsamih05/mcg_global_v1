@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+/*
+ * MCG Global brand theme.
+ * Tailwind v4 reads these CSS variables as design tokens, exposing utilities
+ * like `bg-brand-navy`, `text-brand-orange`, etc.
+ */
+@theme {
+  --color-brand-navy: #0b1f3a;
+  --color-brand-navy-600: #13294f;
+  --color-brand-navy-400: #1f3a63;
+  --color-brand-orange: #ff7a00;
+  --color-brand-orange-600: #e66e00;
+  --color-brand-orange-100: #ffe7cf;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background-color: var(--color-brand-navy);
+  color: #f8fafc;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
