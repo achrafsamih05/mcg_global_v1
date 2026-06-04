@@ -6,7 +6,8 @@ import Link from "next/link";
 import { SubmitButton } from "@/app/_components/SubmitButton";
 import { ROLE_LABELS, SIGNUP_ROLES } from "@/utils/roles";
 
-import { signupAction, type SignupState } from "./actions";
+import { signupAction } from "./actions";
+import type { SignupState } from "@/types/actions";
 
 const initialState: SignupState = { error: null, message: null };
 

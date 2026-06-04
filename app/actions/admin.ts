@@ -5,11 +5,7 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/utils/supabase/server";
 import { requireAdmin } from "@/utils/supabase/guards";
 import { isTrackingStatus } from "@/utils/catalog";
-
-export interface AdminActionResult {
-  error: string | null;
-  success: boolean;
-}
+import type { AdminActionResult } from "@/types/actions";
 
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;

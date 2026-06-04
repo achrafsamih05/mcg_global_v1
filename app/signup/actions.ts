@@ -4,11 +4,7 @@ import { redirect } from "next/navigation";
 
 import { createClient } from "@/utils/supabase/server";
 import { dashboardHomeForRole, isSignupRole } from "@/utils/roles";
-
-export interface SignupState {
-  error: string | null;
-  message: string | null;
-}
+import type { SignupState } from "@/types/actions";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 

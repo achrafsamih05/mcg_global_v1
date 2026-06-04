@@ -8,24 +8,7 @@ import type {
   SupplierWithProfile,
   DriverWithProfile,
 } from "@/utils/supabase/database.types";
-
-/** A normalized, UI-friendly search hit shared across all entity types. */
-export interface SearchResultItem {
-  id: string;
-  type: SearchType;
-  title: string;
-  subtitle: string;
-  href: string;
-  imageUrl: string | null;
-  isVerified: boolean;
-}
-
-export interface SearchEcosystemResult {
-  type: SearchType;
-  query: string;
-  items: SearchResultItem[];
-  error: string | null;
-}
+import type { SearchEcosystemResult } from "@/types/actions";
 
 const MAX_RESULTS = 24;
 

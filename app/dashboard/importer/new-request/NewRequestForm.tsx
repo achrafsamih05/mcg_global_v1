@@ -5,10 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import { PRODUCT_CATEGORIES } from "@/utils/catalog";
-import {
-  initialRequestState,
-  submitProductRequest,
-} from "@/app/actions/requests";
+import { submitProductRequest } from "@/app/actions/requests";
+import { initialRequestState } from "@/types/actions";
 
 const fieldClass =
   "w-full rounded-lg border border-brand-navy-400 bg-brand-navy-600 px-3 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 outline-none transition focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/30";

@@ -6,6 +6,7 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/utils/supabase/server";
 import { isProductCategory } from "@/utils/catalog";
 import type { ProductRequestInsert } from "@/utils/supabase/database.types";
+import type { SubmitRequestState } from "@/types/actions";
 
 const BUCKET = "product-images";
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024; // 5 MB — matches the bucket limit.
@@ -15,18 +16,6 @@ const ALLOWED_IMAGE_TYPES = new Set([
   "image/webp",
   "image/gif",
 ]);
-
-export interface SubmitRequestState {
-  error: string | null;
-  success: boolean;
-  requestId: string | null;
-}
-
-export const initialRequestState: SubmitRequestState = {
-  error: null,
-  success: false,
-  requestId: null,
-};
 
 function fail(error: string): SubmitRequestState {
   return { error, success: false, requestId: null };

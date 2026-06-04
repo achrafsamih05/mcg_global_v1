@@ -4,11 +4,7 @@ import { revalidatePath } from "next/cache";
 
 import { createClient } from "@/utils/supabase/server";
 import type { DriverRow } from "@/utils/supabase/database.types";
-
-export interface ToggleAvailabilityResult {
-  error: string | null;
-  isAvailable: boolean;
-}
+import type { ToggleAvailabilityResult } from "@/types/actions";
 
 /**
  * Server Action: flip the signed-in driver's `is_available` flag.

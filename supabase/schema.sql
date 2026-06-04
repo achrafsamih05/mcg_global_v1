@@ -14,24 +14,58 @@
 -- Required for gen_random_uuid() on older projects (no-op if already present).
 create extension if not exists "pgcrypto";
 
--- -----------------------------------------------------------------------------
--- 1. Role enumeration
--- -----------------------------------------------------------------------------
--- The application-facing roles. `admin` is included for the protected
--- /dashboard/admin panel referenced by the middleware RBAC layer.
-do $$
-begin
-  if not exists (select 1 from pg_type where typname = 'user_role') then
-    create type public.user_role as enum (
-      'importer',
-      'supplier',
-      'driver',
-      'warehouse_owner',
-      'admin'
-    );
-  end if;
-end
-$$;
+-- =============================================================================
+-- 0. ENUM TYPE REGISTRATION (must run first, independently)
+-- =============================================================================
+-- All custom enum types are created here, explicitly and outside any
+-- conditional DO block, BEFORE any table references them. Creating a type and
+-- using it as a column DEFAULT in the same DO/transaction can fail with
+-- "invalid input value for enum ..." because the new type/labels may not yet
+-- be visible to the planner. Declaring them up front, top-level, avoids that.
+--
+-- NOTE: `drop type ... cascade` makes this script clean-rerunnable. CASCADE
+-- will drop any columns currently using these types, so on an existing
+-- database with data, re-running this section is destructive. It is intended
+-- to establish a clean schema on deploy.
+
+drop type if exists public.user_role cascade;
+create type public.user_role as enum (
+  'importer',
+  'supplier',
+  'driver',
+  'warehouse_owner',
+  'admin'
+);
+
+drop type if exists public.tracking_status cascade;
+create type public.tracking_status as enum (
+  'request_received',
+  'supplier_found',
+  'negotiation',
+  'production',
+  'shipping',
+  'arrived',
+  'delivered'
+);
+
+drop type if exists public.product_category cascade;
+create type public.product_category as enum (
+  'Cars',
+  'Heavy Equipment',
+  'Industrial Machines',
+  'Clothing',
+  'Furniture',
+  'Electronics',
+  'General Products'
+);
+
+drop type if exists public.vehicle_type cascade;
+create type public.vehicle_type as enum (
+  'Truck',
+  'Van',
+  'Car',
+  'Motorcycle'
+);
 
 -- -----------------------------------------------------------------------------
 -- 2. Profiles table
@@ -162,45 +196,10 @@ create policy "No direct profile inserts"
 -- =============================================================================
 
 -- -----------------------------------------------------------------------------
--- 6. Tracking status enumeration (ordered lifecycle)
+-- 6. Tracking status & product category enums
 -- -----------------------------------------------------------------------------
--- The fixed order is: request_received -> supplier_found -> negotiation ->
--- production -> shipping -> arrived -> delivered. The enum's declaration order
--- is meaningful and is relied upon by the UI TrackingStepper component.
-do $$
-begin
-  if not exists (select 1 from pg_type where typname = 'tracking_status') then
-    create type public.tracking_status as enum (
-      'request_received',
-      'supplier_found',
-      'negotiation',
-      'production',
-      'shipping',
-      'arrived',
-      'delivered'
-    );
-  end if;
-end
-$$;
-
--- -----------------------------------------------------------------------------
--- 7. Product category enumeration
--- -----------------------------------------------------------------------------
-do $$
-begin
-  if not exists (select 1 from pg_type where typname = 'product_category') then
-    create type public.product_category as enum (
-      'Cars',
-      'Heavy Equipment',
-      'Industrial Machines',
-      'Clothing',
-      'Furniture',
-      'Electronics',
-      'General Products'
-    );
-  end if;
-end
-$$;
+-- Both `tracking_status` and `product_category` are registered up front in
+-- section 0 (ENUM TYPE REGISTRATION). They are referenced by the tables below.
 
 -- -----------------------------------------------------------------------------
 -- 8. Product requests table
@@ -343,18 +342,7 @@ create policy "Users can delete their own product images"
 -- -----------------------------------------------------------------------------
 -- 11. Vehicle type enumeration
 -- -----------------------------------------------------------------------------
-do $$
-begin
-  if not exists (select 1 from pg_type where typname = 'vehicle_type') then
-    create type public.vehicle_type as enum (
-      'Truck',
-      'Van',
-      'Car',
-      'Motorcycle'
-    );
-  end if;
-end
-$$;
+-- `vehicle_type` is registered up front in section 0 (ENUM TYPE REGISTRATION).
 
 -- -----------------------------------------------------------------------------
 -- 12. Drivers table (1:1 extension of a 'driver' profile)

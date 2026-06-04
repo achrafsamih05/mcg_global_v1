@@ -5,10 +5,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
 import { dashboardHomeForRole } from "@/utils/roles";
 import type { UserRole } from "@/utils/supabase/database.types";
-
-export interface LoginState {
-  error: string | null;
-}
+import type { LoginState } from "@/types/actions";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 

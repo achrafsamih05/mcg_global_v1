@@ -2,10 +2,8 @@
 
 import { useActionState, useEffect, useRef, useState } from "react";
 
-import {
-  addWarehouse,
-  initialWarehouseState,
-} from "@/app/actions/warehouse";
+import { addWarehouse } from "@/app/actions/warehouse";
+import { initialWarehouseState } from "@/types/actions";
 
 const fieldClass =
   "w-full rounded-lg border border-brand-navy-400 bg-brand-navy-600 px-3 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 outline-none transition focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/30";

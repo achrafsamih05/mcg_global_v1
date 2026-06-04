@@ -5,7 +5,8 @@ import Link from "next/link";
 
 import { SubmitButton } from "@/app/_components/SubmitButton";
 
-import { loginAction, type LoginState } from "./actions";
+import { loginAction } from "./actions";
+import type { LoginState } from "@/types/actions";
 
 const initialState: LoginState = { error: null };
 

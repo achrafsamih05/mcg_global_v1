@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 
 import { createClient } from "@/utils/supabase/server";
 import type { WarehouseInsert } from "@/utils/supabase/database.types";
+import type { AddWarehouseState } from "@/types/actions";
 
 const BUCKET = "warehouse-images";
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024; // 5 MB — matches the bucket limit.
@@ -14,18 +15,6 @@ const ALLOWED_IMAGE_TYPES = new Set([
   "image/webp",
   "image/gif",
 ]);
-
-export interface AddWarehouseState {
-  error: string | null;
-  success: boolean;
-  warehouseId: string | null;
-}
-
-export const initialWarehouseState: AddWarehouseState = {
-  error: null,
-  success: false,
-  warehouseId: null,
-};
 
 function fail(error: string): AddWarehouseState {
   return { error, success: false, warehouseId: null };

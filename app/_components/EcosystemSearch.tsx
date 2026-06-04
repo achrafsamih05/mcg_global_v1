@@ -3,7 +3,8 @@
 import { useState, useTransition } from "react";
 import Link from "next/link";
 
-import { searchEcosystem, type SearchResultItem } from "@/app/actions/search";
+import { searchEcosystem } from "@/app/actions/search";
+import type { SearchResultItem } from "@/types/actions";
 import {
   SEARCH_TYPES,
   SEARCH_TYPE_LABELS,
